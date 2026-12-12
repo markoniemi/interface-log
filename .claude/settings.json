@@ -4,6 +4,10 @@
       "Bash(mvn:*)",
       "Bash(java:*)",
       "Bash(ls:*)",
+      "Bash(git:*)",
+      "Bash(gh:*)",
+      "Read(./**)",
+      "Write(./**)",
       "mcp__idea__*",
       "mcp__plugin_context7_context7__resolve-library-id",
       "mcp__plugin_context7_context7__query-docs"
@@ -29,6 +33,11 @@
     ]
   },
   "enabledPlugins": {
-    "superpowers@claude-plugins-official": true
+    "superpowers@claude-plugins-official": true,
+    "task@task-plugin": true,
+    "caveman@caveman": true,
+    "ponytail@ponytail": true,
+    "dark-factory@dark-factory-plugin": true,
+    "context-plugin@context-plugin": true
   }
 }
