@@ -8,7 +8,15 @@ branch: task/aspect-log-outside-try
 
 `InterfaceLogAspect.adviceAround`: success-path logging runs inside the `try`, so a logging failure logs twice and loses the return value. Move it out and add a test. From audit.md, Findings.
 
-## Status
+## Decision
+
+Human chose (b): on a logging failure on the success path, return the business value and report the logging failure at WARN, as a deliberate exception to the no-swallow rule. Implemented on `task/aspect-log-outside-try` (`e1331d5`), cut from `origin/master`.
+
+## AI review
+
+pass: reviewer `review` = the factory's own diff review (option 4; no `code-review` run). Findings: 1 out of scope. The fix is correct: the success log now sits in `logSuccess`, which catches its own failure. Out of scope, unchanged: the failure branch in `adviceAround` still logs inside its `catch`, so a logging failure there replaces the business exception. Recorded here, not fixed. Tests: `mvn -q test` ran 14 tests in `InterfaceLogAspectTest`, 0 failures, including the new `loggingFailureKeepsReturnValue`. Not checked: that the new test fails on the old code.
+
+## Earlier stop (superseded)
 
 Stopped before code. Checked the plan against the code:
 
