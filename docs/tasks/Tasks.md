@@ -86,7 +86,8 @@ file: [claude-permissions.md](claude-permissions.md)
 }
 task, factory and context-plugin is cloned locally
 
-### context review [planned, high]
+### context review [done, high]
+file: [context-review.md](context-review.md)
 
 run context review to add agent files
 
