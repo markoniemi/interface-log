@@ -107,7 +107,7 @@ file: [fix-commit-rule.md](fix-commit-rule.md)
 
 `.claude/CLAUDE.md` says "Do not commit unless explicitly asked", which contradicts the task protocol and the factory. Reword to "Commit only as the task protocol says". From audit.md, Findings.
 
-### aspect log outside try [in_review, medium]
+### aspect log outside try [done, medium]
 file: [aspect-log-outside-try.md](aspect-log-outside-try.md)
 
 `InterfaceLogAspect.adviceAround`: success-path logging runs inside the `try`, so a logging failure logs twice and loses the return value. Move it out and add a test. From audit.md, Findings.

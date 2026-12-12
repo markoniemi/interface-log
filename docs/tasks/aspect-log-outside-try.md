@@ -1,6 +1,6 @@
 ---
 id: aspect-log-outside-try
-status: in_review
+status: done
 priority: medium
 kind: task
 branch: task/aspect-log-outside-try
