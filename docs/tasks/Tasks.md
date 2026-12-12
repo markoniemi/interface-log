@@ -74,7 +74,8 @@ Priorities: `high` | `medium` | `low`.
 
 ### claude permissions [planned, high]
 
-Add necessary permissions and add plugins:
+-Add necessary permissions for the dark plugin to be able to run unattended, git, gh, file read/write on project dir 
+-add plugins to project settings
 "enabledPlugins": {
 "task@task-plugin": true,
 "caveman@caveman": true,
