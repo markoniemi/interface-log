@@ -112,7 +112,8 @@ file: [aspect-log-outside-try.md](aspect-log-outside-try.md)
 
 `InterfaceLogAspect.adviceAround`: success-path logging runs inside the `try`, so a logging failure logs twice and loses the return value. Move it out and add a test. From audit.md, Findings.
 
-### add jacoco [planned, low]
+### add jacoco [in_progress, low]
+file: [add-jacoco.md](add-jacoco.md)
 
 No JaCoCo in `pom.xml`. Add a coverage report to see untested branches, such as the logging-failure path. From audit.md, suggested audits.
 
