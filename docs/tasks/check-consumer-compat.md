@@ -1,6 +1,6 @@
 ---
 id: check-consumer-compat
-status: in_review
+status: done
 priority: low
 kind: task
 branch: task/check-consumer-compat
