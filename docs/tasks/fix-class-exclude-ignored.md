@@ -1,6 +1,6 @@
 ---
 id: fix-class-exclude-ignored
-status: in_review
+status: done
 priority: high
 kind: task
 branch: task/fix-class-exclude-ignored
