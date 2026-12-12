@@ -1,6 +1,6 @@
 ---
 id: detect-missing-parameters
-status: in_review
+status: cancelled
 priority: high
 kind: task
 branch: task/detect-missing-parameters
