@@ -1,9 +1,10 @@
 ---
 id: aspect-log-outside-try
-status: in_progress
+status: in_review
 priority: medium
 kind: task
 branch: task/aspect-log-outside-try
+pr: https://github.com/markoniemi/interface-log/pull/3
 ---
 
 `InterfaceLogAspect.adviceAround`: success-path logging runs inside the `try`, so a logging failure logs twice and loses the return value. Move it out and add a test. From audit.md, Findings.
@@ -15,6 +16,17 @@ Human chose (b): on a logging failure on the success path, return the business v
 ## AI review
 
 pass: reviewer `review` = the factory's own diff review (option 4; no `code-review` run). Findings: 1 out of scope. The fix is correct: the success log now sits in `logSuccess`, which catches its own failure. Out of scope, unchanged: the failure branch in `adviceAround` still logs inside its `catch`, so a logging failure there replaces the business exception. Recorded here, not fixed. Tests: `mvn -q test` ran 14 tests in `InterfaceLogAspectTest`, 0 failures, including the new `loggingFailureKeepsReturnValue`. Not checked: that the new test fails on the old code.
+
+## Check loop
+
+pass: round 0, checks green (GitHub `build`, Azure `markoniemi.interface-log`). No fix round spent.
+
+## How to review
+
+1. Open https://github.com/markoniemi/interface-log/pull/3. The code change is in `InterfaceLogAspect.java`: success logging moved into `logSuccess`, which logs a failure at WARN and returns the business value.
+2. Read the comment on `logSuccess`. It is the one deliberate exception to the no-swallow rule.
+3. Check the out-of-scope note above. The failure branch still logs inside its `catch`, so a logging failure there can replace the business exception.
+4. Approve or request changes on the request. Merging it is yours.
 
 ## Earlier stop (superseded)
 
