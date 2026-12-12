@@ -39,3 +39,7 @@ Recommendation: **C**. It never leaks an excluded value and never breaks a call.
 ## Open questions
 
 * Which option, A, B or C. The steps above change with it.
+
+### answers
+
+- if exclude names are missing, do not log an error. should this even cancel the task?
