@@ -8,7 +8,7 @@ import java.lang.annotation.Target;
 @Target({ElementType.METHOD, ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface InterfaceLog {
-  String[] exclude() default "";
+  String[] exclude() default {};
 
   /**
    * Attach the stack trace of an undeclared exception to the log line.
