@@ -77,7 +77,7 @@ file: [fix-log-failure-hides-real-error.md](fix-log-failure-hides-real-error.md)
 
 In `InterfaceLogAspect.adviceAround`, the `catch` on the failure path logs the call with no protection. If the log line cannot be built (a parameter's `toString` throws), that new error replaces the business exception the caller should see. Fix: put the failure-path logging in the same protected helper that `logSuccess` uses, and call that helper from both paths. Add a test: a method throws `IllegalArgumentException` and one of its parameters has a `toString` that throws; assert the caller gets `IllegalArgumentException`. Source: [audit findings](../audit-findings-2026-12-12.md), findings 1 and 6.
 
-### fix class exclude ignored [in_progress, high]
+### fix class exclude ignored [in_review, high]
 file: [fix-class-exclude-ignored.md](fix-class-exclude-ignored.md)
 
 A class-level `exclude` is ignored when the method has its own `@InterfaceLog`. The cause is `InterfaceLog.exclude()` declared `default ""`, which is `{""}`, not an empty array, so `InterfaceLogMapper` always takes the method's value. Case: class `@InterfaceLog(exclude = "password")`, method plain `@InterfaceLog`: `password` is logged. Fix at the root: change the default to `String[] exclude() default {};`. No blank-string check in the mapper. Add a test for that case. Source: [audit findings](../audit-findings-2026-12-12.md), findings 2 and 7.
