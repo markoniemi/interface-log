@@ -1,6 +1,6 @@
 ---
 id: claude-permissions
-status: planned
+status: in_progress
 priority: high
 kind: task
 branch: task/claude-permissions
