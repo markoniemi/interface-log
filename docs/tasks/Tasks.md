@@ -91,7 +91,32 @@ file: [context-review.md](context-review.md)
 
 run context review to add agent files
 
-### audit [planning, high]
+### audit [done, high]
+file: [audit.md](audit.md)
 
 - run different audits on code (context-review, ponytail, context7, suggest others)
 - create small tasks to tasks.md to test dark-factory
+
+### fix stale boot version [planned, high]
+
+`.claude/CLAUDE.md` and `interface-log-library/SKILL.md` say "Spring Boot 3.1 parent"; `pom.xml` is 3.5.6. Update both. From audit.md, Findings.
+
+### fix commit rule [planned, high]
+
+`.claude/CLAUDE.md` says "Do not commit unless explicitly asked", which contradicts the task protocol and the factory. Reword to "Commit only as the task protocol says". From audit.md, Findings.
+
+### aspect log outside try [planned, medium]
+
+`InterfaceLogAspect.adviceAround`: success-path logging runs inside the `try`, so a logging failure logs twice and loses the return value. Move it out and add a test. From audit.md, Findings.
+
+### add jacoco [planned, low]
+
+No JaCoCo in `pom.xml`. Add a coverage report to see untested branches, such as the logging-failure path. From audit.md, suggested audits.
+
+### check consumer compat [planned, low]
+
+Read the dynamic-form and spring-boot-react-template poms for compatibility with this library. Needs read permission for `../../dynamic-form` and `../../spring-boot-react-template`. From audit.md, suggested audits.
+
+### document stacktrace rule [planned, low]
+
+`InterfaceLogMapper.stackTrace()` ORs class and method values, so a class-level `stackTrace = true` cannot be turned off per method. Confirm whether intended, then document it. From audit.md, Findings.
