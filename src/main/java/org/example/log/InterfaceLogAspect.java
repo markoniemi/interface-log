@@ -3,10 +3,12 @@ package org.example.log;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import org.apache.commons.lang3.ArrayUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -45,8 +47,7 @@ public class InterfaceLogAspect {
     try {
       logExecution(joinPoint, startTime, e);
     } catch (Exception loggingFailure) {
-      LoggerFactory.getLogger(InterfaceLogAspect.class)
-          .warn("Could not log {}", joinPoint.getSignature(), loggingFailure);
+      LOG.warn("Could not log {}", joinPoint.getSignature(), loggingFailure);
     }
   }
 
@@ -93,7 +94,7 @@ public class InterfaceLogAspect {
   private String printParameters(JoinPoint joinPoint, InterfaceLog interfaceLog)
       throws ReflectiveOperationException {
     Method method = ((MethodSignature) joinPoint.getSignature()).getMethod();
-    if (interfaceLog.exclude().length > 0 && !hasParameterNames(method)) {
+    if (hasExclude(interfaceLog) && !hasParameterNames(method)) {
       // Without names, exclude cannot match, so no parameter value is printed for this method.
       if (warnedMethods.add(method)) {
         LOG.warn("{} has no parameter names, so exclude cannot apply; parameters are not logged."
@@ -110,6 +111,11 @@ public class InterfaceLogAspect {
       }
     }
     return parameterString.append("]").toString();
+  }
+
+  // The default exclude is the blank entry {""}, so a blank entry means "no exclude".
+  static boolean hasExclude(InterfaceLog interfaceLog) {
+    return Arrays.stream(interfaceLog.exclude()).anyMatch(StringUtils::isNotBlank);
   }
 
   static boolean hasParameterNames(Method method) {

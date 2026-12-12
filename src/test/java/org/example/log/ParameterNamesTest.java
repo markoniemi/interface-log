@@ -18,6 +18,28 @@ class ParameterNamesTest {
     assertThat(InterfaceLogAspect.hasParameterNames(local)).isTrue();
   }
 
+  @Test
+  void blankDefaultExcludeIsNoExclude() throws NoSuchMethodException {
+    InterfaceLog plain = ParameterNamesTest.class.getDeclaredMethod("plain")
+        .getAnnotation(InterfaceLog.class);
+    assertThat(InterfaceLogAspect.hasExclude(plain)).isFalse();
+  }
+
+  @Test
+  void namedExcludeIsExclude() throws NoSuchMethodException {
+    InterfaceLog named = ParameterNamesTest.class.getDeclaredMethod("named")
+        .getAnnotation(InterfaceLog.class);
+    assertThat(InterfaceLogAspect.hasExclude(named)).isTrue();
+  }
+
   @SuppressWarnings("unused")
   private void sample(String password) {}
+
+  @InterfaceLog
+  @SuppressWarnings("unused")
+  private void plain() {}
+
+  @InterfaceLog(exclude = "password")
+  @SuppressWarnings("unused")
+  private void named() {}
 }
