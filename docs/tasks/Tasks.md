@@ -73,6 +73,7 @@ Priorities: `high` | `medium` | `low`.
 ## Backlog
 
 ### claude permissions [planned, high]
+file: [claude-permissions.md](claude-permissions.md)
 
 -Add necessary permissions for the dark plugin to be able to run unattended, git, gh, file read/write on project dir 
 -add plugins to project settings
