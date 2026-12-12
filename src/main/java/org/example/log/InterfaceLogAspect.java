@@ -25,20 +25,20 @@ public class InterfaceLogAspect {
     try {
       returnValue = joinPoint.proceed(joinPoint.getArgs());
     } catch (Throwable e) {
-      logExecution(joinPoint, startTime, e);
+      logSafely(joinPoint, startTime, e);
       throw e;
     }
-    logSuccess(joinPoint, startTime);
+    logSafely(joinPoint, startTime, null);
     return returnValue;
   }
 
-  private void logSuccess(JoinPoint joinPoint, long startTime) {
+  // Deliberate exception to the rule against swallowing exceptions: the caller must get the
+  // business result or the business exception, never a logging error. A failure here is
+  // reported at WARN and not rethrown.
+  private void logSafely(JoinPoint joinPoint, long startTime, Throwable e) {
     try {
-      logExecution(joinPoint, startTime, null);
+      logExecution(joinPoint, startTime, e);
     } catch (Exception loggingFailure) {
-      // Deliberate exception to the rule against swallowing exceptions: the business call
-      // succeeded, so the caller must get its return value even when the log line cannot be
-      // built. The failure is reported at WARN here instead of being rethrown.
       LoggerFactory.getLogger(InterfaceLogAspect.class)
           .warn("Could not log {}", joinPoint.getSignature(), loggingFailure);
     }
