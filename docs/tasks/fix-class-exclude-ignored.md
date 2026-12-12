@@ -13,6 +13,10 @@ A class-level `exclude` is ignored when the method has its own `@InterfaceLog`. 
 
 pass 2026-12-12: round 0, checks green (GitHub `build`, Azure `markoniemi.interface-log`). No fix round spent.
 
+## Comments
+
+- pass 2026-12-12, PR 7, inline on `InterfaceLog.java` ("why default is empty list and not empty string?"): acted. Replied on the host: `""` is the one-element array `{""}`, `{}` is the empty array, and the fix is that difference.
+
 ## How to review
 
 1. Open https://github.com/markoniemi/interface-log/pull/7. The change is one line in `InterfaceLog.java` (`exclude() default {}`) plus a test.
