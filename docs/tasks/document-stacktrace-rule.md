@@ -4,6 +4,7 @@ status: in_progress
 priority: low
 kind: task
 branch: task/document-stacktrace-rule
+pr: https://github.com/markoniemi/interface-log/pull/5
 ---
 
 `InterfaceLogMapper.stackTrace()` ORs class and method values, so a class-level `stackTrace = true` cannot be turned off per method. From audit.md, Findings.
