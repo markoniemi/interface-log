@@ -36,4 +36,17 @@ public class MethodAnnotationService {
   public User useDifferentParameters(User user, String username, Date date, boolean bool) {
     return null;
   }
+
+  @InterfaceLog
+  public String returnWithUnprintableParameter(Unprintable unprintable) {
+    return "returned";
+  }
+
+  /** Its toString fails, so building the log line fails after the call has succeeded. */
+  public static class Unprintable {
+    @Override
+    public String toString() {
+      throw new IllegalStateException("cannot print");
+    }
+  }
 }

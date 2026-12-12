@@ -21,13 +21,26 @@ public class InterfaceLogAspect {
   @Around("@annotation(org.example.log.InterfaceLog) || @within(org.example.log.InterfaceLog)")
   public Object adviceAround(ProceedingJoinPoint joinPoint) throws Throwable {
     long startTime = System.currentTimeMillis();
+    Object returnValue;
     try {
-      Object returnValue = joinPoint.proceed(joinPoint.getArgs());
-      logExecution(joinPoint, startTime, null);
-      return returnValue;
+      returnValue = joinPoint.proceed(joinPoint.getArgs());
     } catch (Throwable e) {
       logExecution(joinPoint, startTime, e);
       throw e;
+    }
+    logSuccess(joinPoint, startTime);
+    return returnValue;
+  }
+
+  private void logSuccess(JoinPoint joinPoint, long startTime) {
+    try {
+      logExecution(joinPoint, startTime, null);
+    } catch (Exception loggingFailure) {
+      // Deliberate exception to the rule against swallowing exceptions: the business call
+      // succeeded, so the caller must get its return value even when the log line cannot be
+      // built. The failure is reported at WARN here instead of being rethrown.
+      LoggerFactory.getLogger(InterfaceLogAspect.class)
+          .warn("Could not log {}", joinPoint.getSignature(), loggingFailure);
     }
   }
 

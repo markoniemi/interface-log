@@ -113,6 +113,15 @@ class InterfaceLogAspectTest {
   }
 
   @Test
+  void loggingFailureKeepsReturnValue(CapturedOutput output) {
+    assertThat(methodAnnotationService
+        .returnWithUnprintableParameter(new MethodAnnotationService.Unprintable()))
+            .isEqualTo("returned");
+    assertThat(output).contains("Could not log", "cannot print");
+    assertThat(output).doesNotContain("returnWithUnprintableParameter | OK");
+  }
+
+  @Test
   void logUnexpectedException(CapturedOutput output) {
     assertThrows(NullPointerException.class, () -> classAnnotationService.logUnexpectedException());
     assertThat(output).contains("ClassAnnotationService", "WARN",
