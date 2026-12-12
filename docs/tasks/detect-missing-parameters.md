@@ -46,6 +46,10 @@ Recommendation: **C**. It never leaks an excluded value and never breaks a call.
 
 pass 2026-12-12: round 0, checks green (GitHub `build`, Azure `markoniemi.interface-log`). No fix round spent.
 
+## Comments
+
+- pass 2026-12-12, PR 8, general comment (owner): "cancel the task altogether": declined: cancel requested; a human sets cancelled. Replied on the host.
+
 ## How to review
 
 1. Open https://github.com/markoniemi/interface-log/pull/8. Read `InterfaceLogAspect.printParameters` and `hasExclude`/`hasParameterNames`.
