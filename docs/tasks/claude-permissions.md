@@ -1,6 +1,6 @@
 ﻿---
 id: claude-permissions
-status: in_review
+status: done
 priority: high
 kind: task
 branch: task/claude-permissions
