@@ -1,6 +1,6 @@
 ---
 id: add-jacoco
-status: in_review
+status: done
 priority: low
 kind: task
 branch: task/add-jacoco
