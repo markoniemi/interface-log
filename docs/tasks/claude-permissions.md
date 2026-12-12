@@ -33,3 +33,7 @@ review: skipped — the branch commits a settings file only (`.claude/settings.j
 3. Not run: the `Stop` hook (`mvn -q compile`) and any Maven build, since no Java changed.
 
 Decision for you: `context-plugin@context-plugin` had no value in the backlog entry. It is set to `true` here; flip it on the branch if it should stay off.
+
+## Request not opened
+
+Branch `task/claude-permissions` is committed and not pushed. Opening the request now would make its diff against `origin/master` carry 8 unpushed `master` commits (backlog and state files), not only the settings change. Waiting on a human to push `master` first; the task stays at `in_progress` until the request is opened.
