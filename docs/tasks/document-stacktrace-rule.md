@@ -11,3 +11,7 @@ branch: task/document-stacktrace-rule
 ## Decision
 
 Human chose to keep the OR and document it. Documentation only: javadoc on `InterfaceLog.stackTrace`, and the stack trace row in `.claude/skills/interface-log-library/SKILL.md`. No code change.
+
+## AI review
+
+pass: reviewer `review` = the factory's own diff review (option 4; no `code-review` run). Findings: 0. Diff is 7 lines of docs in `InterfaceLog.java` and `SKILL.md`. Both sentences match `InterfaceLogMapper.stackTrace()`, which returns `method || class`. Out of scope: none. `mvn -q test`: 14 tests in `InterfaceLogAspectTest`, 0 failures.
