@@ -122,6 +122,15 @@ class InterfaceLogAspectTest {
   }
 
   @Test
+  void loggingFailureKeepsBusinessException(CapturedOutput output) {
+    IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,
+        () -> methodAnnotationService
+            .throwWithUnprintableParameter(new MethodAnnotationService.Unprintable()));
+    assertThat(thrown.getMessage()).isEqualTo("business fails");
+    assertThat(output).contains("Could not log", "cannot print");
+  }
+
+  @Test
   void logUnexpectedException(CapturedOutput output) {
     assertThrows(NullPointerException.class, () -> classAnnotationService.logUnexpectedException());
     assertThat(output).contains("ClassAnnotationService", "WARN",

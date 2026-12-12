@@ -42,6 +42,11 @@ public class MethodAnnotationService {
     return "returned";
   }
 
+  @InterfaceLog
+  public String throwWithUnprintableParameter(Unprintable unprintable) {
+    throw new IllegalArgumentException("business fails");
+  }
+
   /** Its toString fails, so building the log line fails after the call has succeeded. */
   public static class Unprintable {
     @Override
