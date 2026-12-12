@@ -117,7 +117,7 @@ file: [add-jacoco.md](add-jacoco.md)
 
 No JaCoCo in `pom.xml`. Add a coverage report to see untested branches, such as the logging-failure path. From audit.md, suggested audits.
 
-### check consumer compat [in_progress, low]
+### check consumer compat [in_review, low]
 file: [check-consumer-compat.md](check-consumer-compat.md)
 
 Read the dynamic-form and spring-boot-react-template poms for compatibility with this library. Needs read permission for `../../dynamic-form` and `../../spring-boot-react-template`. From audit.md, suggested audits.
