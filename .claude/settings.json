@@ -6,6 +6,8 @@
       "Bash(ls:*)",
       "Bash(git:*)",
       "Bash(gh:*)",
+      "PowerShell(git:*)",
+      "PowerShell(gh:*)",
       "Read(./**)",
       "Write(./**)",
       "mcp__idea__*",
