@@ -3,6 +3,7 @@ create_branch: true
 create_pull_request: true
 squash_on_merge: true
 commit_state_changes: true
+main_branch: master
 ---
 
 # Task Backlog
