@@ -40,8 +40,8 @@ Log line: `{prefix}{method} | OK|FAIL | {ms}ms | [name: value, ...] | {Exception
 |---|---|
 | Pointcut | `@annotation(interfaceLog)` — only **methods** annotated with `@InterfaceLog` are intercepted. A class-level annotation alone intercepts nothing; it only supplies defaults |
 | Class + method annotation | Merged by `InterfaceLogMapper`: non-blank method `prefix` / non-empty method `exclude` win, else class value |
-| Parameter names | Read from `Method.getParameters()` (works on proxies); needs `-parameters`, set by the Spring Boot parent |
-| `exclude` | Parameter names to omit |
+| Parameter names | Read from `Method.getParameters()` (works on proxies); needs `-parameters`, set by the Spring Boot parent. Without it names are `arg0`, `arg1`, so `exclude` cannot match |
+| `exclude` | Parameter names to omit. If it is set and a method has no parameter names, no parameter values are logged for that method, and a WARN is logged once per method |
 | Level | `INFO` on success or on an exception declared in the method's `throws`; `WARN` on an undeclared exception |
 | Stack trace | Attached only if `stackTrace = true` on the method or its class, and the exception is not declared. The two are ORed: a method cannot turn off a class-level `true` |
 | Logger | Target class canonical name |

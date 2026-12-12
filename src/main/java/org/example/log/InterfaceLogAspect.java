@@ -4,12 +4,15 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import org.apache.commons.lang3.ArrayUtils;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.event.Level;
 import org.springframework.core.annotation.AnnotationUtils;
@@ -18,6 +21,9 @@ import org.springframework.stereotype.Component;
 @Aspect
 @Component
 public class InterfaceLogAspect {
+  private static final Logger LOG = LoggerFactory.getLogger(InterfaceLogAspect.class);
+  private final Set<Method> warnedMethods = ConcurrentHashMap.newKeySet();
+
   @Around("@annotation(org.example.log.InterfaceLog) || @within(org.example.log.InterfaceLog)")
   public Object adviceAround(ProceedingJoinPoint joinPoint) throws Throwable {
     long startTime = System.currentTimeMillis();
@@ -86,6 +92,15 @@ public class InterfaceLogAspect {
 
   private String printParameters(JoinPoint joinPoint, InterfaceLog interfaceLog)
       throws ReflectiveOperationException {
+    Method method = ((MethodSignature) joinPoint.getSignature()).getMethod();
+    if (interfaceLog.exclude().length > 0 && !hasParameterNames(method)) {
+      // Without names, exclude cannot match, so no parameter value is printed for this method.
+      if (warnedMethods.add(method)) {
+        LOG.warn("{} has no parameter names, so exclude cannot apply; parameters are not logged."
+            + " Compile with -parameters.", method);
+      }
+      return "[names not available]";
+    }
     String[] parameterNames = getParameterNames((MethodSignature) joinPoint.getSignature());
     Object[] parameters = joinPoint.getArgs();
     StringBuilder parameterString = new StringBuilder("[");
@@ -95,6 +110,15 @@ public class InterfaceLogAspect {
       }
     }
     return parameterString.append("]").toString();
+  }
+
+  static boolean hasParameterNames(Method method) {
+    for (Parameter parameter : method.getParameters()) {
+      if (!parameter.isNamePresent()) {
+        return false;
+      }
+    }
+    return true;
   }
 
   private String[] getParameterNames(MethodSignature signature) {
