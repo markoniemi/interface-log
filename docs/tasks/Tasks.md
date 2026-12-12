@@ -1,6 +1,6 @@
 ---
 create_branch: true
-create_pull_request: false
+create_pull_request: true
 squash_on_merge: true
 commit_state_changes: true
 ---
@@ -70,3 +70,24 @@ Priorities: `high` | `medium` | `low`.
 ---
 
 ## Backlog
+
+### claude permissions [planned, high]
+
+Add necessary permissions and add plugins:
+"enabledPlugins": {
+"task@task-plugin": true,
+"caveman@caveman": true,
+"ponytail@ponytail": true,
+"dark-factory@dark-factory-plugin": true
+"context-plugin@context-plugin"
+}
+task, factory and context-plugin is cloned locally
+
+### context review [planned, high]
+
+run context review to add agent files
+
+### audit [planning, high]
+
+- run different audits on code (context-review, ponytail, context7, suggest others)
+- create small tasks to tasks.md to test dark-factory
