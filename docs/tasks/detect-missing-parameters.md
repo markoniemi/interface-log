@@ -1,6 +1,6 @@
 ---
 id: detect-missing-parameters
-status: plan_review
+status: in_progress
 priority: high
 kind: task
 branch: task/detect-missing-parameters
