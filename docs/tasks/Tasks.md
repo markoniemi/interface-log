@@ -97,7 +97,7 @@ file: [audit.md](audit.md)
 - run different audits on code (context-review, ponytail, context7, suggest others)
 - create small tasks to tasks.md to test dark-factory
 
-### fix stale boot version [in_review, high]
+### fix stale boot version [done, high]
 file: [fix-stale-boot-version.md](fix-stale-boot-version.md)
 
 `.claude/CLAUDE.md` and `interface-log-library/SKILL.md` say "Spring Boot 3.1 parent"; `pom.xml` is 3.5.6. Update both. From audit.md, Findings.

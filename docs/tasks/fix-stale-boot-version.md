@@ -1,6 +1,6 @@
 ---
 id: fix-stale-boot-version
-status: in_review
+status: done
 priority: high
 kind: task
 branch: task/fix-stale-boot-version
