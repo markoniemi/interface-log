@@ -1,6 +1,6 @@
 ---
 id: detect-missing-parameters
-status: in_progress
+status: in_review
 priority: high
 kind: task
 branch: task/detect-missing-parameters
@@ -41,6 +41,17 @@ Recommendation: **C**. It never leaks an excluded value and never breaks a call.
 
 * Which option, A, B or C. The steps above change with it.
 * Resolved in pass 2026-12-12: option C, taken from the answers note ("do not log an error", no cancel). Option A would print the values again, which leaks an excluded value.
+
+## Check loop
+
+pass 2026-12-12: round 0, checks green (GitHub `build`, Azure `markoniemi.interface-log`). No fix round spent.
+
+## How to review
+
+1. Open https://github.com/markoniemi/interface-log/pull/8. Read `InterfaceLogAspect.printParameters` and `hasExclude`/`hasParameterNames`.
+2. Check the chosen option: with `exclude` set and no parameter names, values are hidden and one WARN is logged per method. Without `exclude`, output is unchanged.
+3. Confirm option C is the one you want. If you meant A (WARN, values still printed), say so and this goes back to `changes_requested`.
+4. Approve or request changes on the request. Merging it is yours.
 
 ## AI review
 
