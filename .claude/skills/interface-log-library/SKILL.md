@@ -43,7 +43,7 @@ Log line: `{prefix}{method} | OK|FAIL | {ms}ms | [name: value, ...] | {Exception
 | Parameter names | Read from `Method.getParameters()` (works on proxies); needs `-parameters`, set by the Spring Boot parent |
 | `exclude` | Parameter names to omit |
 | Level | `INFO` on success or on an exception declared in the method's `throws`; `WARN` on an undeclared exception |
-| Stack trace | Attached only if `stackTrace = true` and the exception is not declared |
+| Stack trace | Attached only if `stackTrace = true` on the method or its class, and the exception is not declared. The two are ORed: a method cannot turn off a class-level `true` |
 | Logger | Target class canonical name |
 
 ## Development Workflow
