@@ -1,6 +1,6 @@
 ---
 id: document-stacktrace-rule
-status: in_review
+status: done
 priority: low
 kind: task
 branch: task/document-stacktrace-rule
