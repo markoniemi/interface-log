@@ -72,7 +72,8 @@ Priorities: `high` | `medium` | `low`.
 
 ## Backlog
 
-### fix log failure hides real error [planned, high]
+### fix log failure hides real error [in_progress, high]
+file: [fix-log-failure-hides-real-error.md](fix-log-failure-hides-real-error.md)
 
 In `InterfaceLogAspect.adviceAround`, the `catch` on the failure path logs the call with no protection. If the log line cannot be built (a parameter's `toString` throws), that new error replaces the business exception the caller should see. Fix: put the failure-path logging in the same protected helper that `logSuccess` uses, and call that helper from both paths. Add a test: a method throws `IllegalArgumentException` and one of its parameters has a `toString` that throws; assert the caller gets `IllegalArgumentException`. Source: [audit findings](../audit-findings-2026-12-12.md), findings 1 and 6.
 
