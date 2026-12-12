@@ -1,6 +1,6 @@
 ---
 id: document-stacktrace-rule
-status: in_progress
+status: in_review
 priority: low
 kind: task
 branch: task/document-stacktrace-rule
@@ -12,6 +12,16 @@ pr: https://github.com/markoniemi/interface-log/pull/5
 ## Decision
 
 Human chose to keep the OR and document it. Documentation only: javadoc on `InterfaceLog.stackTrace`, and the stack trace row in `.claude/skills/interface-log-library/SKILL.md`. No code change.
+
+## Check loop
+
+pass 2026-12-12: round 0, checks green (GitHub `build`, Azure `markoniemi.interface-log`). No fix round spent.
+
+## How to review
+
+1. Open https://github.com/markoniemi/interface-log/pull/5. The change is javadoc in `InterfaceLog.java` and one row in `SKILL.md`. No code.
+2. Check the two sentences against `InterfaceLogMapper.stackTrace()`, which returns `method || class`.
+3. Approve or request changes on the request. Merging it is yours.
 
 ## AI review
 

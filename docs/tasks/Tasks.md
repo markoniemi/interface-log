@@ -122,7 +122,7 @@ file: [check-consumer-compat.md](check-consumer-compat.md)
 
 Read the dynamic-form and spring-boot-react-template poms for compatibility with this library. Needs read permission for `../../dynamic-form` and `../../spring-boot-react-template`. From audit.md, suggested audits.
 
-### document stacktrace rule [in_progress, low]
+### document stacktrace rule [in_review, low]
 file: [document-stacktrace-rule.md](document-stacktrace-rule.md)
 
 `InterfaceLogMapper.stackTrace()` ORs class and method values, so a class-level `stackTrace = true` cannot be turned off per method. Confirm whether intended, then document it. From audit.md, Findings.
