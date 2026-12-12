@@ -1,6 +1,6 @@
 ---
 id: fix-log-failure-hides-real-error
-status: in_review
+status: done
 priority: high
 kind: task
 branch: task/fix-log-failure-hides-real-error
