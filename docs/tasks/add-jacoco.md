@@ -1,6 +1,6 @@
 ---
 id: add-jacoco
-status: in_progress
+status: in_review
 priority: low
 kind: task
 branch: task/add-jacoco
@@ -21,4 +21,10 @@ pass: reviewer `review` = the factory's own diff review (option 4; no `code-revi
 
 ## Check loop
 
-Opened PR #4 and started checks in this pass. Verdict below when settled.
+pass 2026-12-12: round 0, checks green (GitHub `build`, Azure `markoniemi.interface-log`). No fix round spent.
+
+## How to review
+
+1. Open https://github.com/markoniemi/interface-log/pull/4. The change is the `jacoco-maven-plugin` block in `pom.xml`, nothing else.
+2. Run `mvn test`, then open `target/site/jacoco/index.html`. Expected: 97% instructions, 92% branches.
+3. Approve or request changes on the request. Merging it is yours.
