@@ -102,7 +102,8 @@ file: [fix-stale-boot-version.md](fix-stale-boot-version.md)
 
 `.claude/CLAUDE.md` and `interface-log-library/SKILL.md` say "Spring Boot 3.1 parent"; `pom.xml` is 3.5.6. Update both. From audit.md, Findings.
 
-### fix commit rule [planned, high]
+### fix commit rule [done, high]
+file: [fix-commit-rule.md](fix-commit-rule.md)
 
 `.claude/CLAUDE.md` says "Do not commit unless explicitly asked", which contradicts the task protocol and the factory. Reword to "Commit only as the task protocol says". From audit.md, Findings.
 

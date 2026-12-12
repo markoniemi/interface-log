@@ -60,7 +60,7 @@ Brief action; additional change; optional note
 ## Implementation Tasks
 
 During implementation tasks (planning, coding, testing):
-- **Do not commit** unless explicitly asked
+- **Commit only as the task protocol says**
 - Work iteratively and validate completeness before committing
 - Use feature branches for significant work
 - Plan all changes upfront before execution
