@@ -8,4 +8,9 @@ public class ClassOnlyAnnotationService {
   public String noMethodAnnotation(String username, String password) {
     return username;
   }
+
+  @InterfaceLog
+  public String methodAnnotation(String username, String password) {
+    return username;
+  }
 }

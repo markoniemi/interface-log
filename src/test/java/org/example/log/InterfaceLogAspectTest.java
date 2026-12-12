@@ -70,6 +70,13 @@ class InterfaceLogAspectTest {
   }
 
   @Test
+  void classExcludeAppliesWhenMethodAnnotated(CapturedOutput output) {
+    classOnlyAnnotationService.methodAnnotation("username", "secret");
+    assertThat(output).contains("class/methodAnnotation | OK | ", "username: username");
+    assertThat(output).doesNotContain("secret");
+  }
+
+  @Test
   void doNotskipParameters(CapturedOutput output) throws Throwable {
     classAnnotationService
         .doNotskipParameters(new User("username", "password", "email", Role.ROLE_USER), true);
