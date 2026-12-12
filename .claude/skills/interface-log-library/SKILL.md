@@ -61,7 +61,7 @@ mvn install              # install locally for consumer projects
 - Prefer standard library and Commons helpers over hand-rolled loops
 - Comments explain *why* (proxy limitations, AOP quirks)
 - Clean Code: small methods, intention-revealing names, no duplication
-- Effective Java: favor immutability, standard exceptions, never swallow exceptions — the advice must rethrow what `proceed()` throws
+- Effective Java: favor immutability, standard exceptions, never swallow exceptions — the advice must rethrow what `proceed()` throws. One exception: a failure in the success-path log call is logged at WARN and not rethrown, so the business return value still reaches the caller (`InterfaceLogAspect.logSuccess`)
 
 ## Testing
 
