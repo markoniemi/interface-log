@@ -4,6 +4,7 @@ status: in_progress
 priority: high
 kind: task
 branch: task/detect-missing-parameters
+pr: https://github.com/markoniemi/interface-log/pull/8
 ---
 
 Exclusion matches parameter names, which need the `-parameters` compiler flag. Without it, names are `arg0`, `arg1`, so `exclude = "password"` does nothing and the value is logged. Fix options: log a WARN once when names are missing, or fail fast when an exclude is set. Needs a decision before planning: which option. Source: [audit findings](../audit-findings-2026-12-12.md), finding 3.
@@ -39,6 +40,11 @@ Recommendation: **C**. It never leaks an excluded value and never breaks a call.
 ## Open questions
 
 * Which option, A, B or C. The steps above change with it.
+* Resolved in pass 2026-12-12: option C, taken from the answers note ("do not log an error", no cancel). Option A would print the values again, which leaks an excluded value.
+
+## AI review
+
+pass 2026-12-12: reviewer `code-review` (built-in, medium), 6 findings. Fixed: blank default `{""}` treated as an exclude (important, would hide values on every method with no names), `logSafely` used the stale name `logSuccess` in the skill, `logSafely` used a second logger. Skipped: per-call `getParameters` cost (nit; reflection on a names-missing path only), and no end-to-end WARN test (nit; the WARN path is not covered by a test yet). Out of scope: mapper `isNotEmpty` ignores a class-level `exclude` when a method has its own (pre-existing; PR 7 changes the default). `mvn -q test`: 15 + 4 tests, 0 failures.
 
 ### answers
 
