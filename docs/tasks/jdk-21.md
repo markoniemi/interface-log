@@ -1,9 +1,10 @@
 ---
 id: jdk-21
-status: in_progress
+status: in_review
 priority: medium
 kind: task
 branch: task/jdk-21
+pr: https://github.com/markoniemi/interface-log/pull/12
 ---
 
 Raise the library's Java level from 17 to 21: `java.version` and the compiler `release` in `pom.xml`, and `jdkVersionOption` in `azure-pipelines.yml` from `1.17` to `21`. Both consumers already run Java 21, so this breaks none of them. Azure must change in the same task, or its check builds on 17 against a release-21 target and fails. Verify with `mvn -q test` on JDK 21 and both CI checks green. JDK 25 is out of scope. Source: [dependency update plan](../dependency-update-plan-2026-12-16.md), phase 2.
@@ -49,3 +50,24 @@ Steps 1, 2 and 5 are one commit on the task branch, except the SKILL.md edit, wh
 
 1. ok
 2. ok
+
+## AI review
+
+* round 1, reviewers: `code-review` (medium). 3 findings.
+  * fixed in `4f4ae98`: `.claude/CLAUDE.md` architecture line still said "Java 17". Now "Java 21".
+  * left for the gate, important: the release-21 jar will not load on a consumer still on JDK 17 (`UnsupportedClassVersionError` at class load). The reviewer could not verify the consumers' runtime JDK from the diff. The consumer checkouts' root poms say 21, which is what the plan relied on. Before the artifact is released to repsy, confirm the `dynamic-form` and `spring-boot-react-template` backends actually run on JDK 21, and note the minimum Java version in the release notes.
+  * left for the gate, nit: the first Azure run after merge is the real test of `versionSpec: '21'` with `jdkSourceOption: 'PreInstalled'`. If the agent image lacks JDK 21, the job fails before Maven runs. This is the open question above.
+* round 2: not run. The only fix was one doc line.
+* `mvn -q test` on JDK 21 (`java.version` and `release` 21): 16 tests, 0 failures, 0 errors. Compiled class files are major version 65.
+
+## Check loop
+
+* Checks on PR 12 at `in_review`: `build` (GitHub Actions) pass, `markoniemi.interface-log` (Azure) pass. No fix round spent.
+
+## How to review
+
+1. `git diff master...task/jdk-21 --stat` shows four files: `pom.xml` (`java.version` and `release` 17 → 21), `azure-pipelines.yml` (`versionSpec` `'17'` → `'21'`, `jdkVersionOption` `'1.17'` → `'1.21'`), `.claude/skills/interface-log-library/SKILL.md` (Java 17 → 21), `.claude/CLAUDE.md` (Java 17 → 21). Ran.
+2. `mvn -q test` on JDK 21 on the branch: exit 0, 16 tests, 0 failures. Ran.
+3. `javap -v` on `InterfaceLogAspect.class` reports major version 65 (Java 21). Ran.
+4. Both checks on PR 12 pass. Read with `gh pr checks`.
+5. Read before merging: a consumer still on JDK 17 will not load this release. See `## AI review`. This is the one decision for you.

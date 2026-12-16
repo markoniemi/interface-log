@@ -76,7 +76,7 @@ Priorities: `high` | `medium` | `low`.
 
 Change `spring-boot-starter-parent` in `pom.xml` from 3.5.14 to 3.5.16, the last open-source 3.5 release, a patch bump on the same line. Verify with `mvn -q test`: all tests pass. Source: [dependency update plan](../dependency-update-plan-2026-12-16.md), phase 1 step 1.
 
-### jdk 21 [in_progress, medium]
+### jdk 21 [in_review, medium]
 file: [jdk-21.md](jdk-21.md)
 
 Raise the library's Java level from 17 to 21: `java.version` and the compiler `release` in `pom.xml`, and `jdkVersionOption` in `azure-pipelines.yml` from `1.17` to `21`. Both consumers already run Java 21, so this breaks none of them. Azure must change in the same task, or its check builds on 17 against a release-21 target and fails. Verify with `mvn -q test` on JDK 21 and both CI checks green. JDK 25 is out of scope. Source: [dependency update plan](../dependency-update-plan-2026-12-16.md), phase 2.
