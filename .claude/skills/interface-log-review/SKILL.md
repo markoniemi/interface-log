@@ -39,7 +39,7 @@ Do NOT rewrite whole file. Propose targeted edits only.
 - [ ] No sensitive data logged by default; `exclude` honoured per parameter
 
 ### Exceptions
-- [ ] Standard Java exceptions; none swallowed silently, except the success-path log failure in `logSuccess`, which is logged at WARN on purpose
+- [ ] Standard Java exceptions; none swallowed silently, except a failure in the log call on either path (`logSafely`), which is logged at WARN on purpose
 
 ### Testing
 - [ ] Behaviour change covered in `InterfaceLogAspectTest` with `CapturedOutput`
