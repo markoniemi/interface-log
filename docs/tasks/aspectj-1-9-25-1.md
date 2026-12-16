@@ -1,6 +1,6 @@
 ---
 id: aspectj-1-9-25-1
-status: in_review
+status: done
 priority: medium
 kind: task
 branch: task/aspectj-1-9-25-1

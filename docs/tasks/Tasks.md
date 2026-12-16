@@ -90,7 +90,7 @@ Change `spring-boot-starter-parent` in `pom.xml` from 3.5.6 to 3.5.14, a patch b
 
 Change `jacoco-maven-plugin` in `pom.xml` from 0.8.13 to 0.8.16. Verify with `mvn -q test`: it passes and `target/site/jacoco/index.html` is written. Source: [dependency update plan](../dependency-update-plan.md), step 2.
 
-### aspectj 1.9.25.1 [in_review, medium]
+### aspectj 1.9.25.1 [done, medium]
 file: [aspectj-1-9-25-1.md](aspectj-1-9-25-1.md)
 
 Change `aspectjrt` and `aspectjweaver` in the `aspectj` profile of `pom.xml` from 1.9.20.1 to 1.9.25.1, together. Verify with both `mvn -q test` and `mvn -q -Paspectj test`; both must pass. Source: [dependency update plan](../dependency-update-plan.md), step 3.
