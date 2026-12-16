@@ -82,12 +82,13 @@ file: [fix-class-exclude-ignored.md](fix-class-exclude-ignored.md)
 
 A class-level `exclude` is ignored when the method has its own `@InterfaceLog`. The cause is `InterfaceLog.exclude()` declared `default ""`, which is `{""}`, not an empty array, so `InterfaceLogMapper` always takes the method's value. Case: class `@InterfaceLog(exclude = "password")`, method plain `@InterfaceLog`: `password` is logged. Fix at the root: change the default to `String[] exclude() default {};`. No blank-string check in the mapper. Add a test for that case. Source: [audit findings](../audit-findings-2026-12-12.md), findings 2 and 7.
 
-### spring boot patch 3.5.14 [in_review, low]
+### spring boot patch 3.5.14 [done, low]
 file: [spring-boot-patch-3-5-14.md](spring-boot-patch-3-5-14.md)
 
 Change `spring-boot-starter-parent` in `pom.xml` from 3.5.6 to 3.5.14, a patch bump on the same line. Verify with `mvn -q test`: `InterfaceLogAspectTest` runs 14 tests, 0 failures. Source: [dependency update plan](../dependency-update-plan.md), step 1.
 
-### jacoco 0.8.16 [planned, low]
+### jacoco 0.8.16 [in_progress, low]
+file: [jacoco-0-8-16.md](jacoco-0-8-16.md)
 
 Change `jacoco-maven-plugin` in `pom.xml` from 0.8.13 to 0.8.16. Verify with `mvn -q test`: it passes and `target/site/jacoco/index.html` is written. Source: [dependency update plan](../dependency-update-plan.md), step 2.
 

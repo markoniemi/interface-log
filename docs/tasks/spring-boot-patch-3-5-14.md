@@ -1,6 +1,6 @@
 ---
 id: spring-boot-patch-3-5-14
-status: in_review
+status: done
 priority: low
 kind: task
 branch: task/spring-boot-patch-3-5-14
