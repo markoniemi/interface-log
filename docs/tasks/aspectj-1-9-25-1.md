@@ -1,12 +1,15 @@
 ---
 id: aspectj-1-9-25-1
-status: in_progress
+status: in_review
 priority: medium
 kind: task
 branch: task/aspectj-1-9-25-1
+pr: https://github.com/markoniemi/interface-log/pull/9
 ---
 
 Change `aspectjrt` and `aspectjweaver` in the `aspectj` profile of `pom.xml` from 1.9.20.1 to 1.9.25.1, together. Verify with both `mvn -q test` and `mvn -q -Paspectj test`; both must pass. Source: [dependency update plan](../dependency-update-plan.md), step 3.
+
+Scope changed on 2026-12-16: the human decided to drop the `aspectj` profile instead (its consumers do not use compile-time weaving). The branch now removes the profile, so the 1.9.25.1 bump no longer exists in the tree. See `## How to review`.
 
 ## Blocked
 
@@ -27,3 +30,19 @@ pass 2026-12-12 (second): the compiler part is fixed and committed (`cad9e27`); 
   2. `joinPoint.proceed(joinPoint.getArgs())` fails under compile-time weaving: `ClassCastException: User cannot be cast to JoinPoint`. The aspect is not written for ajc weaving.
   Restricting the pointcut with `&& execution(* *(..))` removed the first error and exposed the second.
 * Needs a human to scope: making the aspect compatible with ajc weaving is a code change, not a dependency bump. Options: drop the aspectj profile from the verification for this task, or open a separate task for the aspect change.
+
+pass 2026-12-16: human chose to drop the profile. Checked consumers (`dynamic-form`, `spring-boot-react-template`): no AspectJ, no `-Paspectj`, both use interface-log as a plain Spring AOP dependency. Profile removed on the branch (`cfd94d3`); `.claude/skills/interface-log-library/SKILL.md` no longer mentions the profile (`774171e`).
+
+## AI review
+
+* round 1, reviewers: `code-review` (medium). 1 finding, 0 fixed, 1 left out of scope for the gate.
+  * nit, `pom.xml`: anyone still running `mvn -Paspectj test` gets an unknown-profile warning from Maven and a green build that does no compile-time weaving. Nothing in this repo or its CI invokes the profile. Left for the human: mention the removal in the release notes, or confirm consumers run nothing with `-Paspectj`.
+  * The reviewer also confirmed `org.aspectj.lang` still resolves through `aspectjweaver`, which `spring-boot-starter-aop` brings in transitively, so the default build is unaffected.
+
+## How to review
+
+1. `git diff master...task/aspectj-1-9-25-1 --stat` shows two changes: `pom.xml` (the `<profiles>` block removed, 73 lines) and `.claude/skills/interface-log-library/SKILL.md` (two lines about the profile removed). Ran; output as described.
+2. `mvn -q test` on the branch: 16 + 4 tests, 0 failures, 0 errors. Ran.
+3. `mvn -q -Paspectj test`: the profile no longer exists, so Maven warns that the profile cannot be activated and the build runs without weaving. Not run as a verification; this is expected, not a pass.
+4. Remote checks on PR 9 at push: GitHub Actions `build` pass, Azure `markoniemi.interface-log` pass. Ran `gh pr checks`.
+5. Decide whether the PR matches the task: the title and this task name still say "aspectj 1.9.25.1", but the tree now only removes the profile. Rename or cancel accordingly. The dependency bump itself is not in the diff.
