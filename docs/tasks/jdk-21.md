@@ -44,3 +44,8 @@ Steps 1, 2 and 5 are one commit on the task branch, except the SKILL.md edit, wh
 
 * Azure `JavaToolInstaller` with `javaHomeOption: 'JDKVersion'` and `jdkSourceOption: 'PreInstalled'` only works if the agent image has a JDK 21 installed. The plan assumes it does. If the Azure check fails with "no JDK found", the fix is on the agent side, and the task stops at `in_progress` with that recorded.
 * `jdkVersionOption: '1.21'` is the format used for `1.17` today. Confirm against the image's JDK list when the Azure check runs.
+
+### answers
+
+1. ok
+2. ok
