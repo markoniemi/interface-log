@@ -72,33 +72,3 @@ Priorities: `high` | `medium` | `low`.
 
 ## Backlog
 
-### fix log failure hides real error [done, high]
-file: [fix-log-failure-hides-real-error.md](fix-log-failure-hides-real-error.md)
-
-In `InterfaceLogAspect.adviceAround`, the `catch` on the failure path logs the call with no protection. If the log line cannot be built (a parameter's `toString` throws), that new error replaces the business exception the caller should see. Fix: put the failure-path logging in the same protected helper that `logSuccess` uses, and call that helper from both paths. Add a test: a method throws `IllegalArgumentException` and one of its parameters has a `toString` that throws; assert the caller gets `IllegalArgumentException`. Source: [audit findings](../audit-findings-2026-12-12.md), findings 1 and 6.
-
-### fix class exclude ignored [done, high]
-file: [fix-class-exclude-ignored.md](fix-class-exclude-ignored.md)
-
-A class-level `exclude` is ignored when the method has its own `@InterfaceLog`. The cause is `InterfaceLog.exclude()` declared `default ""`, which is `{""}`, not an empty array, so `InterfaceLogMapper` always takes the method's value. Case: class `@InterfaceLog(exclude = "password")`, method plain `@InterfaceLog`: `password` is logged. Fix at the root: change the default to `String[] exclude() default {};`. No blank-string check in the mapper. Add a test for that case. Source: [audit findings](../audit-findings-2026-12-12.md), findings 2 and 7.
-
-### spring boot patch 3.5.14 [done, low]
-file: [spring-boot-patch-3-5-14.md](spring-boot-patch-3-5-14.md)
-
-Change `spring-boot-starter-parent` in `pom.xml` from 3.5.6 to 3.5.14, a patch bump on the same line. Verify with `mvn -q test`: `InterfaceLogAspectTest` runs 14 tests, 0 failures. Source: [dependency update plan](../dependency-update-plan.md), step 1.
-
-### jacoco 0.8.16 [done, low]
-file: [jacoco-0-8-16.md](jacoco-0-8-16.md)
-
-Change `jacoco-maven-plugin` in `pom.xml` from 0.8.13 to 0.8.16. Verify with `mvn -q test`: it passes and `target/site/jacoco/index.html` is written. Source: [dependency update plan](../dependency-update-plan.md), step 2.
-
-### aspectj 1.9.25.1 [done, medium]
-file: [aspectj-1-9-25-1.md](aspectj-1-9-25-1.md)
-
-Change `aspectjrt` and `aspectjweaver` in the `aspectj` profile of `pom.xml` from 1.9.20.1 to 1.9.25.1, together. Verify with both `mvn -q test` and `mvn -q -Paspectj test`; both must pass. Source: [dependency update plan](../dependency-update-plan.md), step 3.
-
-### detect missing -parameters [cancelled, high]
-file: [detect-missing-parameters.md](detect-missing-parameters.md)
-
-Exclusion matches parameter names, which need the `-parameters` compiler flag. Without it, names are `arg0`, `arg1`, so `exclude = "password"` does nothing and the value is logged. Fix options: log a WARN once when names are missing, or fail fast when an exclude is set. Needs a decision before planning: which option. Source: [audit findings](../audit-findings-2026-12-12.md), finding 3.
-
