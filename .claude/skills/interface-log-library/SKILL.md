@@ -13,7 +13,7 @@ Spring AOP library. Annotate a Spring bean method with `@InterfaceLog`; `Interfa
 
 ## Technology Stack
 
-- Spring Boot 3.5 parent (dependency management), Java 17
+- Spring Boot 3.5 parent (dependency management), Java 21
 - `spring-boot-starter-aop` (proxy-based Spring AOP; no compile-time weaving profile)
 - Log4j2 via SLF4J (`spring-boot-starter-logging` excluded), Lombok, Commons Lang 3 / Collections 4
 - Tests: JUnit 5, `SpringExtension`, `OutputCaptureExtension`, AssertJ
