@@ -29,7 +29,7 @@ IntelliJ MCP tools are aware of the project structure, dependencies, and IDE sta
 
 ## Architecture Overview
 
-Single Maven module, Spring Boot 3.5 parent, Java 21, Log4j2 via SLF4J.
+Single Maven module, Spring Boot 4.1 parent, Java 21, Log4j2 via SLF4J.
 
 - `InterfaceLog` — annotation for methods and classes
 - `InterfaceLogAspect` — `@Around` advice that logs method name, result, duration, parameters and exception
