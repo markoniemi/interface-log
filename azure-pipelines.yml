@@ -23,13 +23,13 @@ steps:
   displayName: Cache Maven local repo
 - task: JavaToolInstaller@0
   inputs:
-    versionSpec: '17'
+    versionSpec: '21'
     jdkArchitectureOption: 'x64'
     jdkSourceOption: 'PreInstalled'
 - task: Maven@3
   inputs:
     mavenOptions: '-Xmx3072m $(MAVEN_OPTS)'
     javaHomeOption: 'JDKVersion'
-    jdkVersionOption: '1.17'
+    jdkVersionOption: '1.21'
     testResultsFiles: '**/surefire-reports/TEST-*.xml'
     goals: '-B -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn clean org.jacoco:jacoco-maven-plugin:prepare-agent install'
