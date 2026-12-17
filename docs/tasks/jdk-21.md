@@ -1,6 +1,6 @@
 ---
 id: jdk-21
-status: in_review
+status: done
 priority: medium
 kind: task
 branch: task/jdk-21
